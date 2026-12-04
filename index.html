@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirmación - Posada Navideña 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-dark: #050304;
+      --hm-red: #d6001c;
+      --gold-accent: #e5c375;
+      --text-light: #f8f5f2;
+      --card-bg: rgba(12, 8, 9, 0.92);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(185, 16, 34, 0.32) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(160, 12, 26, 0.35) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(229, 195, 117, 0.06) 0%, transparent 60%);
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Destellos decorativos de fondo */
+    .bokeh {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(28px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .bokeh-1 { width: 180px; height: 180px; background: rgba(214, 0, 28, 0.22); top: 10%; left: 5%; }
+    .bokeh-2 { width: 220px; height: 220px; background: rgba(229, 195, 117, 0.1); bottom: 10%; right: 5%; }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      background: var(--card-bg);
+      border: 1px solid rgba(229, 195, 117, 0.3);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 30px rgba(138, 12, 24, 0.28);
+      backdrop-filter: blur(12px);
+    }
+
+    /* Contenedor de la imagen superior */
+    .header-image-wrapper {
+      width: 100%;
+      background-color: #000000;
+      border-bottom: 1px solid rgba(229, 195, 117, 0.22);
+      line-height: 0;
+    }
+
+    .header-image {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Cuerpo del formulario */
+    .form-body {
+      padding: 28px 28px 34px;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    label.main-question {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--gold-accent);
+      margin-bottom: 12px;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      color: #e0d8d5;
+    }
+
+    /* Botones de radio Sí / No */
+    .radio-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .radio-option {
+      position: relative;
+    }
+
+    .radio-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .radio-tile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(229, 195, 117, 0.3);
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: center;
+    }
+
+    .radio-option input[type="radio"]:checked + .radio-tile {
+      background: linear-gradient(135deg, #a80d20, #d6001c);
+      border-color: var(--gold-accent);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(214, 0, 28, 0.5);
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 13px 15px;
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--gold-accent);
+      box-shadow: 0 0 12px rgba(229, 195, 117, 0.25);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .helper-text {
+      font-size: 0.75rem;
+      color: #b5a9a5;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    #transporteGroup {
+      transition: all 0.3s ease;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      margin-top: 6px;
+      background: linear-gradient(135deg, #b80d22, #e0001e);
+      color: #ffffff;
+      border: 1px solid rgba(229, 195, 117, 0.5);
+      border-radius: 10px;
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(214, 0, 28, 0.55);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Mensajes de estado */
+    #statusMessage {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    .status-success {
+      background: rgba(25, 135, 84, 0.25);
+      border: 1px solid #28a745;
+      color: #a3f7b5;
+    }
+
+    .status-error {
+      background: rgba(214, 0, 28, 0.25);
+      border: 1px solid #ff4d63;
+      color: #ffb3bc;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bokeh bokeh-1"></div>
+  <div class="bokeh bokeh-2"></div>
+
+  <div class="container">
+    <!-- Imagen oficial en la parte superior -->
+    <div class="header-image-wrapper">
+      <img src="encabezado.jpg" alt="Posada Navideña 2026 H&M" class="header-image">
+    </div>
+
+    <div class="form-body">
+      <form id="rsvpForm">
+        <!-- Pregunta Principal arriba -->
+        <div class="form-group">
+          <label class="main-question">¿CONFIRMAS ASISTENCIA?</label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="asistencia" value="Sí" required checked>
+              <span class="radio-tile">Sí, ahí estaré</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="asistencia" value="No" required>
+              <span class="radio-tile">No podré asistir</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Nombre del invitado -->
+        <div class="form-group">
+          <label class="field-label" for="nombre">Nombre completo *</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej. Ana Sofía Martínez" required>
+        </div>
+
+        <!-- Dirección para transporte de salida (Opcional) -->
+        <div class="form-group" id="transporteGroup">
+          <label class="field-label" for="direccion">Escribe tu dirección para el transporte de salida (opcional)</label>
+          <textarea id="direccion" name="direccion" placeholder="Si necesitas transporte de regreso, escribe calle, número, colonia y referencias..."></textarea>
+          <div class="helper-text">Déjalo en blanco si regresarás por tu cuenta.</div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">ENVIAR</button>
+
+        <div id="statusMessage"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzJW1FEPDRl9JZq8n7SfSrJtfcsHIs2QccXpMm3Ng8yHDNJhdxNr19wU-ChtpuitY6f1Q/exec";
+
+    const form = document.getElementById('rsvpForm');
+    const radios = document.querySelectorAll('input[name="asistencia"]');
+    const transporteGroup = document.getElementById('transporteGroup');
+    const direccionInput = document.getElementById('direccion');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusMessage = document.getElementById('statusMessage');
+
+    // Mostrar u ocultar el campo de dirección según la respuesta Sí / No
+    radios.forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        if (e.target.value === 'Sí') {
+          transporteGroup.classList.remove('hidden');
+        } else {
+          transporteGroup.classList.add('hidden');
+          direccionInput.value = '';
+        }
+      });
+    });
+
+    // Envío de datos al Google Apps Script
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (SCRIPT_URL === "PEGA_AQUI_TU_URL_DE_APPS_SCRIPT" || !SCRIPT_URL.startsWith("http")) {
+        showStatus("Error de configuración: Falta enlazar la URL de Google Apps Script en el código.", "error");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "ENVIANDO...";
+      statusMessage.style.display = "none";
+
+      const asistenciaSeleccionada = document.querySelector('input[name="asistencia"]:checked').value;
+      const direccionTexto = direccionInput.value.trim();
+
+      let direccionFinal = "No aplica";
+      if (asistenciaSeleccionada === "Sí") {
+        direccionFinal = direccionTexto !== "" ? direccionTexto : "No requiere transporte";
+      }
+
+      const payload = {
+        nombre: document.getElementById('nombre').value.trim(),
+        asistencia: asistenciaSeleccionada,
+        direccion: direccionFinal,
+        comentarios: ""
+      };
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8',
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (result.status === "success") {
+          showStatus(
+            asistenciaSeleccionada === "Sí" 
+              ? "¡Confirmación recibida! Nos vemos en la Posada Navideña 2026." 
+              : "Gracias por avisarnos. ¡Te extrañaremos en la celebración!",
+            "success"
+          );
+          form.reset();
+          transporteGroup.classList.remove('hidden');
+        } else {
+          throw new Error(result.message || "Error al guardar");
+        }
+      } catch (error) {
+        console.error(error);
+        showStatus("Hubo un problema al enviar tu confirmación. Intenta nuevamente.", "error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "ENVIAR";
+      }
+    });
+
+    function showStatus(text, type) {
+      statusMessage.textContent = text;
+      statusMessage.className = type === "success" ? "status-success" : "status-error";
+      statusMessage.style.display = "block";
+    }
+  </script>
+</body>
+</html>
